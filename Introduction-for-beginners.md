@@ -56,3 +56,91 @@ void draw(){
 
 }
 ```
+The result should now look somewhat like this:
+
+![](https://github.com/Mc-Zen/guiSET/blob/master/guiSET/images/First_guiSET_sketch.png)
+
+## Listeners
+What would a program be without listeners? Let us see how to create some with _guiSET_.
+Wait, what is a listener? An (event) listener is something that looks all the time for something specific to happen and then notifies you. For example a key (to be more precise for example a keydown) listener "listens" all the time if the user presses a key on the keyboard and tells you so if he does and usually also which key is being pressed down. 
+
+In our example we would probably want to do something when the button is clicked i.e. we could just print a message. 
+In `setup()` we write: 
+`
+myButton.addMouseListener("press", "myButton_pressed");
+` and create a suitable method somewhere: 
+```java
+void myButton_pressed(){
+    println("I've been pressed"); 
+}
+```
+`"press"` means the listener will listen for a downpress of the mouse. Alternatives are `myButton.addMouseListener("release", "myButton_pressed");` or `"drag"`, `"wheel"` and some more, and of course you could call the method `myButton_pressed()` completely different. 
+
+If you need details about the mouse event (say you need the x-coordinate) then re-write your so-called callback method to: 
+```java
+void myButton_pressed(MouseEvent e){
+    println(e.getX());
+}
+```
+The `MouseEvent` is Processings mouse event and thus works just the same as if you're working with the `mousePressed(MouseEvent e)` method from Processing. 
+
+
+Let's try something new:
+
+```java
+Frame f;
+Button myButton;
+Textbox myTextbox;
+
+void setup() {
+  size(300, 200);
+  f = new Frame(this);
+  myButton = new Button();
+  myTextbox = new Textbox();
+
+    f.add(myButton, myTextbox); 
+
+    myButton.setText("This is a button"); 
+    myButton.setBackgroundColor(color(200, 150, 200));
+    myButton.setPosition(20, 20);
+    myButton.addMouseListener("press", "myButton_pressed");
+
+    myTextbox.setPosition(20, 70);
+
+    /*
+     * New Part
+     */
+    myTextbox.addTextChangedListener("myTextbox_textChanged");
+}
+
+void myButton_pressed(){
+  
+}
+
+void myTextbox_textChanged(){
+    myButton.setText(myTextbox.getText());
+}
+void draw() {
+}
+```
+Now every time you change the text of the textbox by entering or deleting stuff the text of the button is changed. 
+
+There is a lot more to say about listeners but for now just be aware that the standard listeners implemented in **each** Component of this library are
+- press
+- release
+- enter (mouse enters this Component)
+- exit (mouse leaves this Component)
+- drag (mouse is pressed down and dragged somewhere)
+- move (happens all the time when mouse is moved over this Component -> called VERY often)
+- wheel (mouse scroll wheel)
+- focus (fires when this Component gets focus (i.e. a textbox gets focus when you click it so you can enter text)
+- resize (don't bother now)
+
+While all mouse events are added with `addMouseListener(String type, String methodname)` focus and resize listener are added with `addFocusListener(String methodname)` and `addResizeListener(String methodname)`
+
+Other Components have further listerns, like the Textbox which features:
+- textChanged -> `addTextChangedListener(String methodname)`
+- submit -> `addSubmitListener(String methodname)` (called when you press enter while textbox has focus)
+- keypress -> `addKeyListener(String methodname)` 
+
+Oh, and each type of listener can be added only once to each object. 
