@@ -136,9 +136,9 @@ There is a lot more to say about listeners but for now just be aware that the st
 - focus (fires when this Component gets focus (i.e. a textbox gets focus when you click it so you can enter text)
 - resize (don't bother now)
 
-While all mouse events are added with `addMouseListener(String type, String methodname)` focus and resize listener are added with `addFocusListener(String methodname)` and `addResizeListener(String methodname)`
+While all mouse events are added with `addMouseListener(String type, String methodname)` focus and resize listener are added with `addFocusListener(String methodname)` and `addResizeListener(String methodname)`.
 
-Other Components have further listerns, like the Textbox which features:
+Other Components have further listeners, like the Textbox which features:
 - textChanged -> `addTextChangedListener(String methodname)`
 - submit -> `addSubmitListener(String methodname)` (called when you press enter while textbox has focus)
 - keypress -> `addKeyListener(String methodname)` 
