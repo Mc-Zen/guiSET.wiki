@@ -9,7 +9,7 @@ import guiSET.core.*;
 
 at the top of your sketch (or anywhere). 
 
-Or easier: choose Sketch/Import Library/setGUI in the Processing IDE. 
+Or easier: choose Sketch/Import Library/guiSET in the Processing IDE. 
 
 ## First lines
 
@@ -26,11 +26,14 @@ void setup(){
 and not
 ```java
 Frame f = new Frame(this);
+
+void setup(){
+}
 ```
-Also it is necessary to implement the `draw()` method for else the code will just freeze after `setup()`:
+Also it is necessary to implement the `draw()` method for else the code will just freeze after `setup()`.
 
 If you run now you should see a blank window which is rather less exciting - so let's add some stuff!
-For example you might want a button and a textbox but beware! - they should better be intialized after `Frame f = new Frame(this);`. You can then start to set properties and modify the look of button and textbox. At last they need to be added to the `Frame` but you could also do that in the beginning. 
+For example you might want a button and a textbox but beware! - they should better be intialized after `Frame f = new Frame(this);`. You can then start to set properties and modify the look of button and textbox. At last they need to be added to the `Frame` (but you could also do that in the beginning). 
 ```java
 Frame f;
 Button myButton;
@@ -64,7 +67,7 @@ The result should now look somewhat like this:
 What would a program be without listeners? Let us see how to create some with _guiSET_.
 Wait, what is a listener? An (event) listener is something that looks all the time for something specific to happen and then notifies you. For example a key (to be more precise for example a keydown) listener "listens" all the time if the user presses a key on the keyboard and tells you so if he does and usually also which key is being pressed down. 
 
-In our example we would probably want to do something when the button is clicked i.e. we could just print a message. 
+In our example we would probably want to do something when the button is clicked i.e. print a message. 
 In `setup()` we write: 
 `
 myButton.addMouseListener("press", "myButton_pressed");
@@ -124,6 +127,8 @@ void draw() {
 }
 ```
 Now every time you change the text of the textbox by entering or deleting stuff the text of the button is changed. 
+____
+
 
 There is a lot more to say about listeners but for now just be aware that the standard listeners implemented in **each** Component of this library are
 - press
@@ -144,3 +149,5 @@ Other Components have further listeners, like the Textbox which features:
 - keypress -> `addKeyListener(String methodname)` 
 
 Oh, and each type of listener can be added only once to each object. 
+
+
