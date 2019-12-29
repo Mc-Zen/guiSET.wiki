@@ -9,4 +9,4 @@ Find Information on:
 - [Subclassing the Control Component](subclassing-control) (creating own Components)
 - [The deep shit](the-deep-shit) 
 - [Examples](examples)
-- [Help, something doesn't work](help-something-doesn't-work)
+- [Help, something doesn't work](help,-something-doesn't-work)
