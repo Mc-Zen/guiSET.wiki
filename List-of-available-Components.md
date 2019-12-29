@@ -1,39 +1,85 @@
+[Control](control)
+[Container](container)
+[Frame](frame)
+[Button](button)
+[Label](label)
+[VFlowContainer](vflowcontainer)
+[VScrollContainer](vscrollcontainer)
+[HFlowContainer](hflowCcntainer)
+[HScrollContainer](hscrollcontainer)
+[FlowContainer](flowcontainer)
+[ScrollArea](scrollarea)
+[Checkbox](Checkbox)
+[Switch](switch)
+[Slider](slider)
+[Textbox](textbox)
+[PasswordTextbox](passwordtextbox)
+[MultilineTextbox](multilinetextbox)
 
-**Control**
+
+
+#### Control
 - Base Component from which you can't create an instance itself (maybe you're familiar with "abstract" classes)
 - Provides most of the event and rendering functionality
 
-**Container**
+#### Container
 - A Component for grouping other Components
 - Containers can be arbitrarily nested
 - This is the simplest Container which will render it's content items to the x- and y-position specified for the individual items (relative to top left corner of the Container). 
 - Content items may overlap depending on how you set the positions of them. You have Control on which items to have above others through the `z` property
 
-**Frame**
+#### Frame
 - Master container (inherits `Container`)
 - Provides methods to change window icon, title, resizable...
 - Under the hood deals with the rendering, shortcuts, events, ...
 
 
-**Button**
+#### Button
 - Simple push button. Background color changes automatically when mouse hovers over button or presses it. Both `hoverColor` and `pressedColor` can be set manually. 
 
-**Label**
+#### Label
 - Basic label to display (at the mment only one-line?) text. Default align is `CENTER`
 
 More Containers:
 
-**VFlowContainer**
+#### VFlowContainer
 - Added items are automatically placed one below the other
 
-**VScrollContainer
+#### VScrollContainer
 - Like `VFlowContainer` but when the content does not fit the Container height it becomes scrollable
 - Scroll speed can be set to any value (negative values will result in reversed scroll behavior). 
 - There is an option for a slim scroll handle that's more like the scroll position indicators on mobile phones. 
 
-**HFlowContainer**
+#### HFlowContainer
 - Like `VFlowContainer` but horizontal
 
-**HScrollContainer**
+#### HScrollContainer
 - Like `VScrollContainer` but horizontal
 
+#### FlowContainer
+- This works like the other FlowContainers but the items will be arranged from left to right and break to new lines from top to bottom when the width is exceeded. 
+
+#### ScrollArea
+- More like the plain `Container`, relative positioning according to the items x and y coordinate but allows scrolling vertically and horizontally if dimensions are exceeded. 
+
+#### Checkbox
+- A simple checkbox that can be ticked and unticked. The `text` (if set) is drawn to the right of the checkbox. 
+
+#### Switch
+- Version of checkbox with different graphics: looks like an android switch and toggeling between on/off is animated. 
+- Events: checkChanged
+
+#### Slider
+- A floating point value slider. Minimum and maximum can be set freely. Orientation can be set to `Slider.HORIZONTAL` or `Slider.VERTICAL` with `slider.setOrientation(int orientation)`. 
+- Events: valueChanged
+
+#### Textbox
+- Single-line text input field. Scrollable.  
+- Events: textChanged, key, submit
+
+#### PasswordTextbox
+- Subclass of textbox where all chars are displayed as the `passwordCharacter` and copying via Ctrl+C/Ctrl+X is forbidden. 
+
+#### MultilineTextbox
+- Textbox that breaks overflowing lines and allows multi-line input. Scrollable
+- Events: textChanged, key
