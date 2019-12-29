@@ -55,7 +55,7 @@
 
 
 #### VFlowContainer
-- Added items are automatically placed one below the other.
+- Added items are automatically placed one below the other. Ignores coordinates of items. 
 
 #### VScrollContainer
 - Like `VFlowContainer` but when the content does not fit the Container height it becomes scrollable.
@@ -82,7 +82,7 @@
 - Events: checkChanged
 
 #### Slider
-- A floating point value slider. Minimum and maximum can be set freely. Orientation can be set to `Slider.HORIZONTAL` or `Slider.VERTICAL` with `slider.setOrientation(int orientation)`. 
+- A floating point value slider. User can set value by clicking, pulling or scrolling. Minimum and maximum can be set freely. Orientation can be set to `Slider.HORIZONTAL` or `Slider.VERTICAL` with `slider.setOrientation(int orientation)`. 
 - Events: valueChanged
 
 #### Textbox
