@@ -25,6 +25,8 @@
 
 [MultilineTextbox](#multilinetextbox)
 
+[ListView](#listview),
+[ListItem](#listitem)
 
 
 #### Control
@@ -93,3 +95,11 @@
 #### MultilineTextbox
 - Textbox that breaks overflowing lines and allows multi-line input. Scrollable
 - Events: textChanged, key
+
+
+#### ListView
+- Create a list of Components - a bit similar to `VScrollContainer` but this one provides an `itemSelected` event, fired when items are selected (obviously). Multiple selections can be enabled and a color for selected items specified. You can simply add text items by calling `listview.add(String text)`. This creates a new ListItem and appends it to the view. You can also create and style your own ListItems (or even subclass `ListItem`) and even add other controls like checkboxes although they will not fire the `itemSelected` event and might not look "selected" if they are. 
+- Events: itemSelected
+
+#### ListItem
+- Look at [ListView](#listview)
