@@ -1,3 +1,17 @@
+***
+Content:
+- [First lines](#first-lines)
+- [Listeners](#listeners)
+- [About Trees](#about-trees)
+
+
+
+***
+
+
+
+
+
 To start off you first need to import the library (info for installing [here](../Installing-guiSET)).
 
 Write
@@ -61,7 +75,7 @@ void draw(){
 ```
 The result should now look somewhat like this:
 
-![](https://github.com/Mc-Zen/guiSET/blob/master/guiSET/images/First_guiSET_sketch.png)
+![](https://github.com/Mc-Zen/guiSET/blob/master/images/First_guiSET_sketch.png)
 
 ## Listeners
 What would a program be without listeners? Let us see how to create some with _guiSET_.
@@ -151,3 +165,68 @@ Other Components have further listeners, like the Textbox which features:
 Oh, and each type of listener can be added only once to each object. 
 
 
+## About Trees
+
+In programming a tree is an important data structure which starts off with one element (called _root_) that has one or more _children_ which in turn can have _children_ etc.
+The same idea is used here. Our root is the `Frame` and all thee other elements need to be children. I'll explain that with an example: 
+```java
+import guiSET.classes.*;
+import guiSET.core.*;
+
+
+Frame f;
+Container outerContainer;
+Container innerContainer;
+VFlowContainer vfc;
+Button button1;
+Button button2;
+
+Label label;
+Switch mySwitch;
+
+
+void setup() {
+    size(350, 200);
+
+    f = new Frame(this);
+    button1 = new Button("Button 1");
+    button2 = new Button("Button 2");
+    label = new Label("I am a label");
+    outerContainer = new Container(100, 100);
+    innerContainer = new Container(90, 70);
+    vfc = new VFlowContainer(70, 100);
+    mySwitch = new Switch("", true);
+
+    outerContainer.setPosition(10, 10);
+    outerContainer.setBackgroundColor(color(200));
+    innerContainer.setPosition(5, 5);
+    innerContainer.setBackgroundColor(color(170));
+
+    vfc.setPosition(outerContainer.getWidth() + outerContainer.getX() + 5, 10);
+    vfc.setBackgroundColor(color(200));
+    vfc.setPadding(5);
+    mySwitch.setPosition(vfc.getX() + vfc.getWidth() + 5, 40);
+  
+    label.setPadding(10);
+
+    // interesting part comes here
+    f.add(outerContainer, vfc, mySwitch);
+    vfc.add(button1, button2);
+    outerContainer.add(innerContainer);
+    innerContainer.add(label);
+}
+
+
+void draw() {
+}
+```
+Running this sketch gives this application:
+
+![](https://github.com/Mc-Zen/guiSET/blob/master/images/screenshot.png)
+
+The `outerContainer` the `vfc` and `mySwitch` are added to `Frame`. `innerContainer` is added to `outerContainer` and `label` to that one. The buttons are children of `vfc`. 
+All in all the structure of all elements looks like this:
+
+<img src="https://github.com/Mc-Zen/guiSET/blob/master/images/tree_schematic.jpg" width="400">
+
+This way we can create arbitrarily complex structures - and the good thing: if you move a container, all the children go with it (same if you set the `visiblity` or `enabled`to false). This comes in handy if you need to move a lot of elements. 
