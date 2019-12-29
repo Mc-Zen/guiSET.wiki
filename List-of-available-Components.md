@@ -1,60 +1,70 @@
-[Control](control)
-[Container](container)
-[Frame](frame)
-[Button](button)
-[Label](label)
-[VFlowContainer](vflowcontainer)
-[VScrollContainer](vscrollcontainer)
-[HFlowContainer](hflowCcntainer)
-[HScrollContainer](hscrollcontainer)
-[FlowContainer](flowcontainer)
-[ScrollArea](scrollarea)
-[Checkbox](Checkbox)
-[Switch](switch)
-[Slider](slider)
-[Textbox](textbox)
-[PasswordTextbox](passwordtextbox)
-[MultilineTextbox](multilinetextbox)
+[Control](#control)
+
+[Container](#container),
+[Frame](#frame)
+
+[Button](#button),
+[Label](#label)
+
+[VFlowContainer](#vflowcontainer),
+[VScrollContainer](#vscrollcontainer)
+
+[HFlowContainer](#hflowcontainer),
+[HScrollContainer](#hscrollcontainer)
+
+[FlowContainer](#flowcontainer),
+[ScrollArea](#scrollarea)
+
+[Checkbox](#checkbox),
+[Switch](#switch)
+
+[Slider](#slider)
+
+[Textbox](#textbox),
+[PasswordTextbox](#passwordtextbox)
+
+[MultilineTextbox](#multilinetextbox)
 
 
 
 #### Control
-- Base Component from which you can't create an instance itself (maybe you're familiar with "abstract" classes)
-- Provides most of the event and rendering functionality
+- Base Component from which you can't create an instance itself (maybe you're familiar with "abstract" classes) but every other component inherits from Control. 
+- Provides most of the event and rendering functionality.
 
 #### Container
-- A Component for grouping other Components
-- Containers can be arbitrarily nested
-- This is the simplest Container which will render it's content items to the x- and y-position specified for the individual items (relative to top left corner of the Container). 
-- Content items may overlap depending on how you set the positions of them. You have Control on which items to have above others through the `z` property
+- A Component for grouping other Components.
+- Containers can be arbitrarily nested.
+- This is the simplest Container which will place its content items to the x- and y-position specified for the individual items (relative to top left corner of the Container). 
+- Content items may overlap depending on how you set the positions of them. You have control on which items to place above others through the `z` property.
 
 #### Frame
-- Master container (inherits `Container`)
+- Master container (inherits `Container`).
 - Provides methods to change window icon, title, resizable...
 - Under the hood deals with the rendering, shortcuts, events, ...
 
 
 #### Button
 - Simple push button. Background color changes automatically when mouse hovers over button or presses it. Both `hoverColor` and `pressedColor` can be set manually. 
+- Has a constructor for setting text and pressEvent method immediately: `Button(String text, String methodname)`.
 
 #### Label
-- Basic label to display (at the mment only one-line?) text. Default align is `CENTER`
+- Basic label to display (at the moment only one-line?) text. Default align is `CENTER`.
 
-More Containers:
+
 
 #### VFlowContainer
-- Added items are automatically placed one below the other
+- Added items are automatically placed one below the other.
 
 #### VScrollContainer
-- Like `VFlowContainer` but when the content does not fit the Container height it becomes scrollable
+- Like `VFlowContainer` but when the content does not fit the Container height it becomes scrollable.
 - Scroll speed can be set to any value (negative values will result in reversed scroll behavior). 
 - There is an option for a slim scroll handle that's more like the scroll position indicators on mobile phones. 
 
 #### HFlowContainer
-- Like `VFlowContainer` but horizontal
+- Like `VFlowContainer` but horizontal.
 
 #### HScrollContainer
-- Like `VScrollContainer` but horizontal
+- Like `VScrollContainer` but horizontal.
 
 #### FlowContainer
 - This works like the other FlowContainers but the items will be arranged from left to right and break to new lines from top to bottom when the width is exceeded. 
