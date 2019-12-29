@@ -8,3 +8,5 @@ Find Information on:
 - [List of available Components](list-of-available-components)
 - [Subclassing the Control Component](subclassing-control) (creating own Components)
 - [The deep shit](the-deep-shit) 
+- [Examples](examples)
+- [Help, something doesn't work](help-something-doesn't-work)
