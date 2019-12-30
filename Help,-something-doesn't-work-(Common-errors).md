@@ -25,6 +25,9 @@ void setup() {
 }
 ```
 
+A NullPointerException can also happen, when you try to `addAutoAnchors(...)` before this element is added to a parent. I am working on a solution, but the problem is that this function takes kind of a _snapshot_ of the relative distances 
+and therefore the parent is needed. 
+
 ## InvocationTargetException
 Looks like you're trying to create a Component as global variable. While you **can** have Components as global variables you cannot (for most Components at least) **initialize** them there. What I mean is:
 ```java
