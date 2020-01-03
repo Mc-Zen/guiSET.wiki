@@ -14,9 +14,12 @@ So how to create an anchor? The method `addAutoAnchor(int...newAnchors)` (you ca
 I'll give a few examples here:
 
 ```java
+import guiSET.classes.*;
+import guiSET.core.*;
+
 Frame f;
 Container header;
-Container rightSidebar;
+Container sideBar;
 Container footer;
 Container mainArea;
 
@@ -29,23 +32,34 @@ int sidebarWidth = 50;
 
 void setup() {
     size(500, 400); // choose any size
-    f = new Frame(this);
-    header = new Container(width, headerHeight);
-    footer = new Container(width, footerHeight);
-    rightSideBar = new Container(sidebarWidth, height - headerHeight - footerHeight);
-    mainArea = new Container(width - sidebarWidth, height - headerHeight - footerHeight);
-    f.add(header, footer, rightSidebar, mainArea);  // add them all to Frame before creating any anchors !
+    f = new Frame(this);
+    header = new Container(width, headerHeight);
+    footer = new Container(width, footerHeight);
+    sideBar = new Container(sidebarWidth, height - headerHeight - footerHeight);
+    mainArea = new Container(width - sidebarWidth, height - headerHeight - footerHeight);
+    f.add(header, footer, sideBar, mainArea);  // add them all to Frame before creating any anchors !
     f.setResizable(true);
 
-    footer.setY(height - footerHeight);
+    footer.setY(height - footerHeight);
     mainArea.setY(headerHeight);
-    rightSideBar.setPosition(width - sidebarWidth, headerHeight);
+    sideBar.setPosition(width - sidebarWidth, headerHeight);
 
 
-    header.addAutoAnchors(LEFT, RIGHT);
-    rightSidebar.addAutoAnchors(TOP, LEFT, BOTTOM);
-    footer.addAutoAnchors(LEFT, RIGHT, BOTTOM);
-    mainArea.addAutoAnchors(LEFT, RIGHT, TOP, BOTTOM);
+    header.addAutoAnchor(LEFT, RIGHT);
+    sideBar.addAutoAnchor(TOP, RIGHT, BOTTOM);
+    footer.addAutoAnchor(LEFT, RIGHT, BOTTOM);
+    mainArea.addAutoAnchor(LEFT, RIGHT, TOP, BOTTOM);
+    
+    // Styling
+    
+    sideBar.setBackgroundColor(color(200, 83, 67));
+    sideBar.add(new Label("Side bar"));
+    header.setBackgroundColor(color(200));
+    header.add(new Label("Header"));
+    footer.setBackgroundColor(color(150));
+    footer.add(new Label("Footer"));
+    mainArea.setBackgroundColor(color(255, 252, 229));
+    mainArea.add(new Label("Main Area"));
 }
 
 void draw() {
@@ -63,9 +77,12 @@ And without setting the position of `myButton` manually it will be moved to the 
 This also makes the above example easier - you do not need to think to much about the size and somteimes on the positioning:
 
 ```java
+import guiSET.classes.*;
+import guiSET.core.*;
+
 Frame f;
 Container header;
-Container rightSidebar;
+Container sideBar;
 Container footer;
 Container mainArea;
 
@@ -78,30 +95,41 @@ int sidebarWidth = 50;
 
 void setup() {
     size(500, 400); // choose any size
-    f = new Frame(this);
-    header = new Container(width, headerHeight); // I left this one the same
-    footer = new Container();
-    rightSideBar = new Container();
-    mainArea = new Container();
-    f.add(header, footer, rightSidebar, mainArea); // add them all to Frame before creating any anchors !
+    f = new Frame(this);
+    header = new Container(width, headerHeight); // I left this one the same
+    footer = new Container();
+    sideBar = new Container();
+    mainArea = new Container();
+    f.add(header, footer, sideBar, mainArea); // add them all to Frame before creating any anchors !
     f.setResizable(true);
 
     footer.setHeight(footerHeight);
-    rightSidebar.setWidth(sidebarWidth);
+    sideBar.setWidth(sidebarWidth);
 
-    header.addAutoAnchors(LEFT, RIGHT);
-    rightSidebar.setAnchor(RIGHT, 0);
-    rightSidebar.setAnchor(TOP, headerHeight);
-    rightSidebar.setAnchor(BOTTOM, footerHeight);
+    header.addAutoAnchor(LEFT, RIGHT);
+    sideBar.setAnchor(RIGHT, 0);
+    sideBar.setAnchor(TOP, headerHeight);
+    sideBar.setAnchor(BOTTOM, footerHeight);
 
-    footer.setAnchor(LEFT, 0);
-    footer.setAnchor(RIGHT, 0);
-    footer.setAnchor(BOTTOM, 0);
+    footer.setAnchor(LEFT, 0);
+    footer.setAnchor(RIGHT, 0);
+    footer.setAnchor(BOTTOM, 0);
 
     mainArea.setAnchor(TOP, headerHeight);
     mainArea.setAnchor(LEFT, 0);
     mainArea.setAnchor(RIGHT, sidebarWidth);
-    mainArea.setAnchor(BOTTOM, footerHeight);
+    mainArea.setAnchor(BOTTOM, footerHeight);  
+    
+    // Styling
+    
+    sideBar.setBackgroundColor(color(200, 83, 67));
+    sideBar.add(new Label("Side bar"));
+    header.setBackgroundColor(color(200));
+    header.add(new Label("Header"));
+    footer.setBackgroundColor(color(150));
+    footer.add(new Label("Footer"));
+    mainArea.setBackgroundColor(color(255, 252, 229));
+    mainArea.add(new Label("Main Area"));
 }
 
 void draw() {
