@@ -14,7 +14,7 @@ MenuBar menubar = new MenuBar();
 f.add(menubar);
 
 MenuItem menuItem_file = new MenuItem("File");
-menuBar.add(menuItem_file);
+menubar.add(menuItem_file);
 menuItem_file.add(new MenuItem("Open"), new MenuItem("Save"), new MenuItem("Save As"), new MenuSeparator(), new MenuItem("Quit"));
 
 ```
