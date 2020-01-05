@@ -1,6 +1,6 @@
-In **guiSET** you can tell `Frame` to call your method if a certain keyboard combination is pressed by the user. A shortcut consists of a number of so-called _modifiers_ (<kbd>Ctrl</kbd>, <kbd>Shift</kbd>,<kbd>Alt</kbd>) and a key, for example <kbd>A</kbd>.
+In **guiSET** you can tell `Frame` to call your method when a certain keyboard combination is pressed by the user. A shortcut consists of a number of so-called _modifiers_ (<kbd>Ctrl</kbd>, <kbd>Shift</kbd>,<kbd>Alt</kbd>) and a key, for example <kbd>A</kbd>.
 
-For representing shortcuts in **guiSET** there is a `Shortcut` class (also see [Reference](https://mc-zen.github.io/guiSET/guiSET/reference/index.html)). 
+To represent shortcuts in **guiSET** there is a `Shortcut` class (also see [Reference](https://mc-zen.github.io/guiSET/guiSET/reference/index.html)). 
 The constructor takes either a char as key and three booleans for Ctrl/Shift/Alt or a char as key and an arbitrary number of modifiers. 
 
 Examples for first version:
@@ -41,6 +41,5 @@ Every time you press <kbd>Ctrl</kbd>+<kbd>M</kbd> now `printStuff()` is called. 
 If you have a textbox in your sketch and the user has focused it (cursor blinks and you can enter input) then shortcuts will not be checked for by default. All input goes solely to the textbox. This makes sense if you have a shortcut for <kbd>E</kbd> that triggers for example saving a file. But in a bigger sketch you probably don't want to save the file every time the user hits 'e' while typing. 
 
 If you need the shortcut to be triggered anyway you can tell `Frame` it should be _strong_ by calling
-`f.registerShortcut(new Shortcut('M', CONTROL), "printStuff", this, true);`
-
-The third parameter is just for specifying the object that implements you callback method "printStuff" (mostly that is the sketch itself, so write `this`). The fourth parameter anyway is a boolean for the _strong_ property we just discussed. Default is false. 
+`f.registerShortcut(new Shortcut('M', CONTROL), "printStuff", this, true);`.
+The third parameter is just for specifying the object that implements you callback method "printStuff" (mostly that is the sketch itself, so write `this`). The fourth parameter is a boolean for the _strong_ property we just discussed. Default is false. 
