@@ -13,7 +13,7 @@ You can add as many different animations to an object as you like but when addin
 
 Animatable Properties:
 - x, y
-- width, height, minWidth, maxWidth, minHeight, NacHricht
+- width, height, minWidth, maxWidth, minHeight, maxHeight 
 - backgroundColor, hoverColor, pressedColor, foregroundColor
 - borderWidth, borderColor, borderRadius
 - z (discrete)
