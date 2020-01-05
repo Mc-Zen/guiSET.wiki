@@ -38,7 +38,7 @@ Every time you press <kbd>Ctrl</kbd>+<kbd>M</kbd> now `printStuff()` is called. 
 ***
 ### Strong Shortcuts 
 
-If you have a textbox in your sketch and the user has focused it (cursor blinks and you can enter input) then shortcuts will not be checked for by default. All input goes solely to the textbox. This makes sense if you have a shortcut for <kbd>E</kbd> that triggers for example saving a file. But in a bigger sketch you probably don't want to save the file every time the user hits 'e' while typing. 
+If you have a textbox in your sketch and the user has focused it (cursor blinks and you can enter input) then shortcuts will not be checked for by default. All input goes solely to the textbox. This makes sense if you have a shortcut for <kbd>E</kbd> that triggers for example saving a file. But in a bigger sketch you probably don't want to save the file every time the user hits 'e' while typing. Moreover, textboxes have their own <kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>A</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd> and <kbd>Ctrl</kbd>+<kbd>X</kbd> shortcuts which might conclict with shortcuts you want to implement. 
 
 If you need the shortcut to be triggered anyway you can tell `Frame` it should be _strong_ by calling
 `f.registerShortcut(new Shortcut('M', CONTROL), "printStuff", this, true);`.
