@@ -1,6 +1,6 @@
 In **guiSET** you can tell `Frame` to call your method when a certain keyboard combination is pressed by the user. A shortcut consists of a number of so-called _modifiers_ (<kbd>Ctrl</kbd>, <kbd>Shift</kbd>,<kbd>Alt</kbd>) and a key, for example <kbd>A</kbd>.
 
-To represent shortcuts in **guiSET** there is a `Shortcut` class (also see [Reference](https://mc-zen.github.io/guiSET/guiSET/reference/index.html)). 
+To represent shortcuts in **guiSET** there is a `Shortcut` class (also see [Reference](https://mc-zen.github.io/guiSET/guiSET/reference/guiSET/classes/Shortcut.html)). 
 The constructor takes either a char as key and three booleans for Ctrl/Shift/Alt or a char as key and an arbitrary number of modifiers. 
 
 Examples for first version:
