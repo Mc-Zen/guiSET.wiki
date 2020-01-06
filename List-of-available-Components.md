@@ -28,6 +28,8 @@
 [ListView](#listview),
 [ListItem](#listitem)
 
+[MenuBar](#menubar), [MenuItem](#menuitem)
+
 
 #### Control &nbsp; &nbsp; ([reference](https://mc-zen.github.io/guiSET/guiSET/reference/guiSET/core/Control.html))
 - Base Component from which you can't create an instance itself (maybe you're familiar with "abstract" classes) but every other component inherits from Control. 
@@ -93,7 +95,7 @@
 - Subclass of textbox where all chars are displayed as the `passwordCharacter` and copying via Ctrl+C/Ctrl+X is forbidden. 
 
 #### MultilineTextbox &nbsp; &nbsp; ([reference](https://mc-zen.github.io/guiSET/guiSET/reference/guiSET/core/MultilineTextbox.html))
-- Textbox that breaks overflowing lines and allows multi-line input. Scrollable
+- Textbox that breaks overflowing lines and allows multi-line input. Scrollable.
 - Events: textChanged, key
 
 
@@ -102,4 +104,11 @@
 - Events: itemSelected
 
 #### ListItem &nbsp; &nbsp; ([reference](https://mc-zen.github.io/guiSET/guiSET/reference/guiSET/core/ListItem.html))
-- Look at [ListView](#listview)
+- Look at [ListView](#listview).
+
+#### MenuBar ([reference](https://mc-zen.github.io/guiSET/guiSET/reference/guiSET/core/MenuBar.html))
+- Container for menus.
+- More info about creating menus in this [article](menus).
+
+#### MenuItem ([reference](https://mc-zen.github.io/guiSET/guiSET/reference/guiSET/core/MenuItem.html))
+- More info about creating menus in this [article](menus).
