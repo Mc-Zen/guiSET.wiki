@@ -94,9 +94,99 @@ public class FancyLabel extends Control {
   }
 }
 ```
+## VFlowContainer
+This example uses the actual implementation of `VFlowContainer`. 
+
+What this container should do is take all its items and place them just one below the other. So it ignores any value for `x` or `y` set for the individual items. 
+
+We start with creating constructors and overriding `void render()`. 
+In our constructor we need to write `containerMakesAutoLayout = true;` because as just mentioned we apply some sort of a new layout and ignore the items `x` and `y` (**This is important!**). In `render()` we start off by calling `drawDefaultBackground()` which is always a good idea. 
+
+
+```java
+class VFlowContainer extends Container {
+  public VFlowContainer() {
+    this(100, 100);
+  }
+
+  public VFlowContainer(int width, int height) {
+    super(width, height);
+    containerMakesAutoLayout = true;
+  }
+
+  @Override
+  protected void render() {
+    drawDefaultBackground();
+  }
+}
+```
+
+Now the interesting part: to place one item below the other we keep track of the "used" space and intialize it with the containers `paddingTop`. Then iteratively we go through all items, render them and add the height of the item (and the margins) to `usedSpace`:
+
+```java
+int usedSpace = paddingTop;
+
+for (int i = 0; i < content.size(); i++) {
+  Control c = content.get(i);
+
+  if (c.visible) {
+    containerRenderItem(c, c.marginLeft + paddingLeft, usedSpace + c.marginTop);
+
+    usedSpace += (c.height + c.marginTop + c.marginBottom);
+  }
+}
+```
+A container should always use `containerRenderItem(Control item, int x, int y)` to render the items because this prepared function applies a bunch of settings. With `x` and `y` we specify the position of the item relative to the top left corner of the container. 
+
+Some details include taking care of paddings and margins. 
+
+***
+This does already work now but there is still a problem. The items do not know where they are (global position in window) and therefore there will be trouble with mouse events. We need to tell them and the way to do this is to override `void calcBounds()`.
+ 
+```java
+@Override
+protected void calcBounds() {
+  int usedSpace = paddingTop;
+
+  for (int i = 0; i < content.size(); i++) {
+    Control c = content.get(i);
+
+    if (c.visible) {
+      Frame.calcBoundsCount++;
+
+      // set bounds of child so it has absolute values for listener processing
+      c.bounds.X0 = this.bounds.X0 + c.marginLeft + paddingLeft;  // global x-coord + items margin + containers padding
+      c.bounds.Y0 = this.bounds.Y0 + usedSpace + c.marginTop;
+
+      // crop overflow
+      c.bounds.X = Math.min(c.bounds.X0 + c.width, this.bounds.X); 
+      c.bounds.Y = Math.min(c.bounds.Y0 + c.height, this.bounds.Y);
+
+      // constrain after computing X,Y so no data will be lost by constraining
+      c.bounds.X0 = Math.max(c.bounds.X0, this.bounds.X0);
+      c.bounds.Y0 = Math.max(c.bounds.Y0, this.bounds.Y0);
+
+      usedSpace += (c.height + c.marginTop + c.marginBottom);
+
+      if (c.cType == CONTAINER) { // if item is a container too, call calcBounds for it here 
+        c.calcBounds();
+      }
+    }
+  }
+}
+```
+
+The idea is to use the same algorithm for the positions as used in `render()` but to add the global position of the container itself and to ensure it does not exceed the containers bounds. Same for size. `bounds.X0` is the left bound, `bounds.X` is the right one. `bounds.Y0` is the top bound and `bounds.Y` is the bottom one. 
+
+Check for each item if it is a container (quick way is to check "cType", quicker than casting) and call `calcBounds()` for it too. 
+
+It is up to you to make certain that the draw position in `render()` and the bounds information in `calcBounds()` match for each item. 
+
 
 ## Crucial Things
 When creating certain types of components you need to be aware of a few functions to call ways to access some variables:
+
+
 
 I want to create:
 - [a sort of container](#Implement-a-container)
@@ -112,6 +202,7 @@ If you override `render()` and arrange the content items in a custom way, you al
 
 In `render()` use the provided method `containerRenderItem(Control item, x, y)`, and if you can't for some reason, then look at the implementation for `containerRenderItem(Control item, x, y)` and do something similar. 
 
+Also if your container ignores `x` and `y` coordinates of their items and places them in a different way be sure to write `containerMakesAutoLayout = true;` in your constructor. 
 
 ### My component uses mouse events
 If you subclass a component like `Button`, `Checkbox`, `Slider`, a container or any component that somehow reacts to the mouse anyway, then you do not need to worry about this (not talking about the listeners you can add with `addMouseListeners(...)` - buttons i.e. change color if you enter or click them and a checkbox is selectable by click etc.). 
