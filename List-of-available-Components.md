@@ -1,34 +1,35 @@
-[Control](#control)
+[Control](#control---reference)
 
-[Container](#container),
-[Frame](#frame)
+[Container](#container---reference),
+[Frame](#frame---reference)
 
-[Button](#button),
-[Label](#label)
+[Button](#button---reference),
+[Label](#label---reference)
 
-[VFlowContainer](#vflowcontainer),
-[VScrollContainer](#vscrollcontainer)
+[VFlowContainer](#vflowcontainer---reference),
+[VScrollContainer](#vscrollcontainer---reference)
 
-[HFlowContainer](#hflowcontainer),
-[HScrollContainer](#hscrollcontainer)
+[HFlowContainer](#hflowcontainer---reference),
+[HScrollContainer](#hscrollcontainer---reference)
 
-[FlowContainer](#flowcontainer),
-[ScrollArea](#scrollarea)
+[FlowContainer](#flowcontainer---reference),
+[ScrollArea](#scrollarea---reference)
 
-[Checkbox](#checkbox),
-[Switch](#switch)
+[Checkbox](#checkbox---reference),
+[Switch](#switch---reference)
 
-[Slider](#slider)
+[Slider](#slider---reference)
 
-[Textbox](#textbox),
-[PasswordTextbox](#passwordtextbox)
+[Textbox](#textbox---reference),
+[PasswordTextbox](#passwordtextbox---reference)
 
-[MultilineTextbox](#multilinetextbox)
+[MultilineTextbox](#multilinetextbox---reference)
 
-[ListView](#listview),
-[ListItem](#listitem)
+[ListView](#listview---reference),
+[ListItem](#listitem---reference)
 
-[MenuBar](#menubar), [MenuItem](#menuitem)
+[MenuBar](#menubar---reference), 
+[MenuItem](#menuitem---reference)
 
 
 #### Control &nbsp; &nbsp; ([reference](https://mc-zen.github.io/guiSET/guiSET/reference/guiSET/core/Control.html))
@@ -106,9 +107,9 @@
 #### ListItem &nbsp; &nbsp; ([reference](https://mc-zen.github.io/guiSET/guiSET/reference/guiSET/core/ListItem.html))
 - Look at [ListView](#listview).
 
-#### MenuBar ([reference](https://mc-zen.github.io/guiSET/guiSET/reference/guiSET/core/MenuBar.html))
+#### MenuBar &nbsp; &nbsp; ([reference](https://mc-zen.github.io/guiSET/guiSET/reference/guiSET/core/MenuBar.html))
 - Container for menus.
 - More info about creating menus in this [article](menus).
 
-#### MenuItem ([reference](https://mc-zen.github.io/guiSET/guiSET/reference/guiSET/core/MenuItem.html))
+#### MenuItem &nbsp; &nbsp; ([reference](https://mc-zen.github.io/guiSET/guiSET/reference/guiSET/core/MenuItem.html))
 - More info about creating menus in this [article](menus).
