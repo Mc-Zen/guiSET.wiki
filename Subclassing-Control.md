@@ -204,6 +204,8 @@ In `render()` use the provided method `containerRenderItem(Control item, x, y)`,
 
 Also if your container ignores `x` and `y` coordinates of their items and places them in a different way be sure to write `containerMakesAutoLayout = true;` in your constructor. 
 
+You also might want to override the `fitContent()` method which resizes the container to fit its content (obviously). 
+
 ### My component uses mouse events
 If you subclass a component like `Button`, `Checkbox`, `Slider`, a container or any component that somehow reacts to the mouse anyway, then you do not need to worry about this (not talking about the listeners you can add with `addMouseListeners(...)` - buttons i.e. change color if you enter or click them and a checkbox is selectable by click etc.). 
 
