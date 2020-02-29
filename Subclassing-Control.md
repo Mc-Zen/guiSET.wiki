@@ -52,7 +52,7 @@ void autosizeRules() {
   setHeightImpl(this.textWidth(text) + paddingTop + paddingBottom);
 }
 ```
-We set the width to the fontSize + textDescent (sum equals full fontSize). Add `paddingLeft` and `paddingRight` too, and **always use `setWidthImpl(int)` and `setHeightImpl()`** and **never just `width = ...` or `height = ...` in your class. For height we will use the text width as basic measurement so the text always fits the button. 
+We set the width to the fontSize + textDescent (sum equals full fontSize). Add `paddingLeft` and `paddingRight` too, and **always use `setWidthImpl(int)` and `setHeightImpl()`** and **never** just `width = ...` or `height = ...` in your class. For height we will use the text width as basic measurement so the text always fits the button. 
 
 Unfortunately, now `drawDefaultText()` gets confused because it uses the width and height of the element for alignment and expects the text to be drawn horizontally. To solve this problem we swap width and height before calling `drawDefaultText()` and then swap them back afterwards. 
 
@@ -145,9 +145,15 @@ Some details include taking care of paddings and margins as well as calling `dra
 
 
 ## Crucial Things
-When creating certain types of components you need to be aware of a few functions to call ways to access some variables:
+**Basics**
+In general, when changing visual properties (like `text` or `width`), use the setter. I.e. the setter for width and height takes care that width is neither less than minWidth nor greater than maxWidth; also `resize()`, `updateAnchors()` and `update()` is called ...
 
+Always when writing a setter for a property that affects how the component looks, call `update` in the setter. 
+
+
+**More component specific tips:**
 I want to create:
+
 - [a sort of container](#Implement-a-container)
 - [something that needs mouse events](#My-component-uses-mouse-events)
 - [something that needs key events](#My-component-uses-key-events)
