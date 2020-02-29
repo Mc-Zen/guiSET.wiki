@@ -1,9 +1,9 @@
 Often you'll want a program with no fixed window size. By default sketch windows in Processing are not resizable but they can be made. 
 
-Call `f.setResizable(true)` (Processing also provides a method for this, but better call this one when using _guiSET_).
+Call `f.setResizable(true)` (Processing also provides a method for this, but better call this one when using **guiSET**).
 Now the user can resize and maximize the window! Generally this is not enough because now making the window bigger will just add extra empty space at the right and bottom. Worse: when making the window smaller content becomes inaccessible. 
 
-You need to adjust the content to fit the window and for that purpose _guiSET_ provides so-called _anchors_. Each element can have up to four anchors, one for each edge (called TOP, BOTTOM, LEFT, RIGHT). Once an anchor is set for one edge (let's say RIGHT) then the distance from the right side of the element to the right side of the parent is maintained when the parent is resized (of course this does and should not work for Flow- or Scrollcontainers). 
+You need to adjust the content to fit the window and for that purpose **guiSET** provides so-called _anchors_. Each element can have up to four anchors, one for each edge (called TOP, BOTTOM, LEFT, RIGHT). Once an anchor is set for one edge (let's say RIGHT) then the distance from the right side of the element to the right side of the parent is maintained when the parent is resized (of course this does and should not work for Flow- or Scrollcontainers). 
 This way you can create a right-alignment. 
 If you set for example a RIGHT and a LEFT anchor, then the width of this element will be changed and it will grow or shrink with its parent. Same applies for TOP and BOTTOM. 
 
