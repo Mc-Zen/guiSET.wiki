@@ -18,9 +18,14 @@ MenuItem menuItem_file = new MenuItem("File");
 menubar.add(menuItem_file);
 menuItem_file.add(new MenuItem("Open"), new MenuItem("Save"), new MenuItem("Save As"), new MenuSeparator(), new MenuItem("Quit"));
 
+// or just the names (no separator in this example)
+menuItem_file.add("Open", "Save", "Save As", "Quit");
+
 ```
 
-Of course MenuItems can be arbitrarily nested and you can add sub items to items etc. - just be careful that your menu does not exceed the window size because at the moment this is not dealt with in the library. 
+Of course menu items can be arbitrarily nested and you can add sub items to items etc. - just be careful that your menu does not exceed the window size because at the moment this is not dealt with in the library. 
+
+
 ## Adding shortcuts
 You can also add a keyboard combination (`Shortcut`) to a `MenuItem` and it will be displayed together with the text (more information about shortcuts [here](Global-keyboard-Shortcuts)). There are two ways to do this: 
 - If you use the method `myMenuItem.setShortcut(Shortcut s)` then this shortcut will only be _displayed_ and not _registered_, meaning that hitting this combination won't fire anything. You either need to also register the shortcut at `Frame` manually or ...
