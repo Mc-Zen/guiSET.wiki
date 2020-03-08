@@ -1,5 +1,3 @@
-Warning! Animations are still experimental and bring some issues with them. They don't use setters but access the fields directly which can cause some trouble. I'm still working on that. 
-***
 There is a simple way to create animations (or rather transitions) in **guiSET**. This works for all values based on numbers and colors. For the object you want to animate call the animate function, pass a String of the property you want to animate, a final value this property shall take and the time in milliseconds. 
 I.e. `myObject.animate("x", 20, 1000)`
 to move `myObject` to x-Position 20px within 1000 milliseconds = 1 second. 
@@ -24,8 +22,8 @@ Animatable Properties:
 
 For other Components:
 - all colors 
-- all (?) sizes
+- all sizes
 - scrollPosition (be careful), scrollSpeed 
 
 
-Obviously booleans and Strings cannot be animated
+Obviously booleans, images and Strings cannot be animated
