@@ -1,5 +1,8 @@
 Welcome to the guiSET wiki!
 
+New WIKI HERE: https://mc-zen.github.io/guiSET/webpage/wiki/wiki.html
+
+
 We've got a lot of documentation and tutorials around, so take a look. 
 
 Find Information on:
